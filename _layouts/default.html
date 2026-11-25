@@ -1,0 +1,83 @@
+{%- comment -%}
+  Shared shell for every page except the home page (layout: console): file tabs as navigation,
+  an optional outline panel on the right, and the Console footer. Styles: assets/css/console.css
+  (the design system) plus assets/css/pages.css. Behaviour: assets/js/site.js.
+{%- endcomment -%}
+{%- assign H = site.data.home -%}
+{%- case page.layout -%}
+  {%- when "tag" -%}{%- capture doc_title -%}Posts tagged {{ page.title }}{%- endcapture -%}{%- capture file_tab -%}tags/{{ page.title | slugify }}{%- endcapture -%}
+  {%- when "category" -%}{%- capture doc_title -%}Posts in {{ page.title }}{%- endcapture -%}{%- capture file_tab -%}categories/{{ page.title | slugify }}{%- endcapture -%}
+  {%- when "categories" -%}{%- assign doc_title = "Categories" -%}{%- assign file_tab = "categories/" -%}
+  {%- when "post" -%}{%- assign doc_title = page.title -%}{%- capture file_tab -%}_posts/{{ page.slug }}.md{%- endcapture -%}
+  {%- else -%}{%- assign doc_title = page.title -%}{%- assign file_tab = page.file_tab -%}
+{%- endcase -%}
+{%- assign h1n = content | split: "<h1" | size | minus: 2 -%}{%- assign h2n = content | split: "<h2" | size | minus: 1 -%}{%- assign h3n = content | split: "<h3" | size | minus: 1 -%}{%- assign headings = h1n | plus: h2n | plus: h3n -%}
+{%- assign has_outline = false -%}
+{%- if page.layout == "post" or page.layout == "page" -%}{%- if headings >= 3 -%}{%- assign has_outline = true -%}{%- endif -%}{%- endif -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}" class="{% unless has_outline %}no-panel{% endunless %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if doc_title and doc_title != "" %}{{ doc_title | strip_html | escape }} | {% endif %}{{ site.title }}</title>
+{% seo title=false %}
+<meta name="theme-color" content="#041114">
+<meta name="color-scheme" content="dark">
+{% include favicons.html %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Host+Grotesk:ital,wght@0,300..600;1,300..600&amp;family=Workbench:BLED,SCAN@0..100,-53..100&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/console.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}">
+{% include jg-sw-cleanup.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</head>
+<body class="pg pg-{{ page.layout | default: 'page' }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="ide-top">
+  <nav class="tabs" aria-label="Site">
+    {%- for t in site.data.nav.tabs %}
+    <a class="tab" href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% endif %}><span>{{ t.name }}<span class="ext">{{ t.ext }}</span></span><i class="prog"></i></a>
+    {%- endfor %}
+    {%- if file_tab and file_tab != "" %}
+    <a class="tab tab-file" href="{{ page.url | relative_url }}" aria-current="page" title="{{ file_tab }}"><span>{{ file_tab }}</span><i class="prog"></i></a>
+    {%- endif %}
+  </nav>
+  {%- if has_outline %}
+  <button class="irb-btn" type="button" id="olOpen" aria-controls="outline" aria-expanded="false" aria-label="Show outline" title="Show outline"><i aria-hidden="true"></i><span class="irb-lbl">Show outline</span></button>
+  {%- endif %}
+</header>
+
+{%- if has_outline %}
+<aside class="console outline" id="outline" aria-label="Outline of this page">
+  <div class="console-head">
+    <span class="console-tab">outline</span>
+    <button class="console-x" type="button" id="olClose">Hide outline</button>
+  </div>
+  <nav class="ol-body" aria-label="Sections on this page"><ol id="olList"></ol></nav>
+</aside>
+{%- endif %}
+
+<main id="main" class="pmain">
+{{ content }}
+</main>
+
+<footer class="foot site-foot">
+  {%- unless page.layout == "post" %}
+  <div class="wrap">
+    {% include jg-email-cta.html %}
+  </div>
+  {%- endunless %}
+  <div class="wrap foot-row">
+    <svg class="px-svg" data-px="jg" viewBox="0 0 11 7" aria-hidden="true"></svg>
+    <span>{{ H.footer.line }}</span>
+    <nav class="foot-nav" aria-label="More on this site"><a href="{{ '/' | relative_url }}">Home</a>{% for l in H.footer.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% endfor %}<a href="{{ H.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><a href="{{ H.github }}" target="_blank" rel="noopener">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></nav>
+    <span class="exit" aria-hidden="true">Exit code 0</span>
+  </div>
+</footer>
+
+<p class="sr-only" role="status" id="status"></p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{%- comment -%} A git-log style list of posts. Params: posts, datefmt (default %Y-%m-%d). {%- endcomment -%}
+{%- assign fmt = include.datefmt | default: "%Y-%m-%d" -%}
+<ol class="glog">
+  {%- for p in include.posts %}
+  <li>
+    <a class="gl-row" href="{{ p.url | relative_url }}"><time class="gl-d" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: fmt }}</time><span class="gl-t">{% include jg-title.html t=p.title %}</span></a>
+    {%- if p.tags.size > 0 %}
+    <span class="gl-tags">{% for t in p.tags limit: 3 %}{% capture turl %}/tags/{{ t | slugify | url_encode }}/{% endcapture %}<a href="{{ turl | relative_url }}">{{ t }}</a>{% endfor %}</span>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>

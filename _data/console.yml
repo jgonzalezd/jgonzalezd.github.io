@@ -1,0 +1,91 @@
+# The irb session that narrates the home page (layout: console).
+# Each block is typed when its section scrolls into view. Lines starting with "=> " or 4 spaces
+# are output; "#" starts a comment; an empty string is a blank line. Every value must be a true fact.
+# Keep lines within `wrap` characters; longer ones are wrapped by assets/js/console.js.
+# The writing.log block is built from the latest posts, so it is not listed here.
+
+wrap: 32
+
+blocks:
+  top:
+    - "# jgonzalez.dev, irb session"
+    - 'require "julian"'
+    - "=> true"
+    - "julian = Architect.new("
+    - "  since: 2010)"
+    - "=> #<Architect Julian Gonzalez>"
+    - julian.title
+    - '=> "Software architect"'
+    - julian.seats
+    - "=> [:first_engineer,"
+    - "    :backend_engineer,"
+    - "    :lead_engineer,"
+    - "    :director_of_operations,"
+    - "    :infrastructure_engineer,"
+    - "    :founder]"
+    - julian.seats.count
+    - "=> 6"
+    - julian.open_to
+    - "=> [:senior, :staff, :architect]"
+    - julian.remote?
+    - "=> true"
+    - julian.utc_offset
+    - "=> -6"
+  career:
+    - ""
+    - "# career.lanes"
+    - lanes = julian.career.lanes
+    - lanes.map(&:org)
+    - '=> ["Reliable Coding",'
+    - '    "Summitas", "Blue Canvas",'
+    - '    "MightySignal", "Lenda",'
+    - '    "Earlier roles"]'
+    - lanes.select(&:acquired?)
+    - "  .map(&:org)"
+    - '=> ["MightySignal", "Lenda"]'
+    - 'lanes.overlap("MightySignal",'
+    - '  "Lenda")'
+    - '=> "Oct 2018..Sep 2020"'
+    - lanes.lenses.count
+    - "=> 7"
+  delivery:
+    - ""
+    - "# delivery.pipeline"
+    - pipeline = Studio.pipeline
+    - pipeline.stages
+    - "=> [:spec, :failing_test,"
+    - "    :layers, :gates,"
+    - "    :human_decides, :production]"
+    - pipeline.stages
+    - "  .count(&:can_refuse?)"
+    - "=> 5"
+  products:
+    - ""
+    - "# products/"
+    - studio = ReliableCoding.new(
+    - '  since: "2025-06")'
+    - studio.products.count(&:live?)
+    - "=> 4"
+    - MetronomeOnline
+    - "  .active_users(days: 30)"
+    - "=> 4556"
+    - BlockBarking.first_commit
+    - '=> "2026-11-17"'
+    - BlockBarking.payments_live
+    - '=> "2026-11-18"'
+    - SupportCopilot.eval
+    - "  .invented_policy_facts"
+    - "=> 0"
+    - OutperformerOS.tests.count
+    - "=> 374"
+  contact:
+    - ""
+    - "# contact.sh"
+    - julian.email
+    - '=> "julian@reliable-coding.com"'
+    - julian.links.keys
+    - "=> [:linkedin, :github]"
+    - "julian.links[:github]"
+    - '=> "github.com/jgonzalezd"'
+    - exit
+    - "# Exit code 0"

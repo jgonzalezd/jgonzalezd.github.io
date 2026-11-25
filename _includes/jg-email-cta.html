@@ -1,0 +1,12 @@
+{%- assign H = site.data.home -%}
+<div class="term cta-term" data-copyscope>
+  <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+  <p class="prompt" aria-hidden="true"><b>$</b> {{ H.contact.prompt }}</p>
+  <p class="cta-title">{{ include.title | default: H.contact.title }}</p>
+  <span class="addr">{{ H.email }}</span>
+  <div class="cta-row">
+    <a class="btn" href="mailto:{{ H.email }}"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span><span class="lbl">Email Julian</span></a>
+    <button class="btn btn-ghost" type="button" data-copy><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="copy" viewBox="0 0 7 7"></svg></span><span class="lbl">Copy email address</span></button>
+  </div>
+  <p class="avail"><i aria-hidden="true"></i>{{ H.availability }}</p>
+</div>

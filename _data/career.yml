@@ -1,0 +1,196 @@
+# Career data for the home page (layout: console).
+# One entry in `roles` is one lane in the career graph, newest first.
+# Years are decimal: 2018.75 is October 2018. The graph runs from range.start to range.end.
+# `seats` lists the hero mosaic rows the role lights (indexes into `seats` below);
+# `dither: true` marks a block whose exact years per role are unknown.
+
+range:
+  start: 2010
+  end: 2027
+
+seats:
+  - first engineer
+  - backend engineer
+  - lead engineer
+  - director of operations
+  - infrastructure engineer
+  - founder
+
+kinds:
+  eng: Engineering
+  infra: Infrastructure
+  ops: Operations and product
+  fnd: Founder
+  earlier: Earlier roles, mixed seats
+
+lenses:
+  - { key: arch, label: Architecture, symbol: architecture }
+  - { key: ai, label: AI and LLM products, symbol: ai_products }
+  - { key: infra, label: Infrastructure and cloud, symbol: infrastructure }
+  - { key: data, label: Data pipelines, symbol: data_pipelines }
+  - { key: product, label: Product and roadmap, symbol: product }
+  - { key: comp, label: Compliance and security, symbol: compliance }
+  - { key: found, label: Founding and shipping, symbol: founding }
+
+roles:
+  - key: rc
+    org: Reliable Coding
+    title: Founder and principal engineer
+    dates: Jun 2025 to now
+    kind: fnd
+    start: 2025.4167
+    end: 2026.9
+    seats: [5]
+    title_outside: true
+    about: My product studio, Reliable Coding LLC.
+    details:
+      - I'm the sole engineer on 4 live products, built by directing Claude Code agents.
+      - I own the product decisions, the specs, the architecture and the checks an agent's change has to pass before it ships.
+      - The magnified axis under this lane marks the dated product starts.
+  - key: sum
+    org: Summitas
+    title: Senior software engineer, infrastructure
+    dates: Apr 2024 to May 2025
+    kind: infra
+    start: 2024.25
+    end: 2025.4167
+    seats: [4]
+    title_outside: true
+    about: A secure collaboration SaaS for family offices.
+    details:
+      - I moved production to Terraform across multi-region AWS and automated disaster recovery. Recovery time went from 8+ hours to under 2 hours.
+      - I hardened the Docker images, ran an internal registry on Harbor and built Jenkins pipelines for every environment.
+  - key: bc
+    org: Blue Canvas
+    title: Director of operations
+    dates: Jan 2023 to May 2024
+    kind: ops
+    start: 2023
+    end: 2024.4167
+    seats: [3]
+    title_outside: true
+    about: A Git-based DevOps platform for Salesforce teams.
+    details:
+      - I set the product roadmap with the CEO from customer-success interviews.
+      - I owned SOC 2 Type 2 certification end to end.
+  - key: ms
+    org: MightySignal
+    title: Lead software engineer
+    dates: Oct 2018 to Nov 2022
+    kind: eng
+    start: 2018.75
+    end: 2022.9167
+    seats: [2]
+    overlap: true
+    acquired: Acquired
+    aria_extra: Acquired. Overlaps with Lenda from Oct 2018 to Sep 2020.
+    about: An app and SDK intelligence platform. It was acquired.
+    details:
+      - I cut AWS spend about 36%, from $14K to under $9K a month, and led a 1.5 TB+ MySQL move to managed RDS.
+      - I led the data platform. It ingested about 10M App Store and Google Play pages a week, ran SQL pipelines from MySQL into Redshift and Athena, and moved Airflow to managed Astronomer.
+      - I replaced the in-house ranking scrapers with an API-driven ingestion pipeline and built customer-facing data products, including enterprise reports for Adobe.
+  - key: lenda
+    org: Lenda
+    title: Backend and full-stack engineer
+    dates: Jun 2017 to Sep 2020
+    kind: eng
+    start: 2017.4167
+    end: 2020.75
+    seats: [1]
+    overlap: true
+    title_outside: true
+    acquired: Acquired by Reali
+    aria_extra: Acquired by Reali. Overlaps with MightySignal from Oct 2018 to Sep 2020.
+    about: A digital mortgage startup, acquired by Reali. I worked here at the same time as MightySignal from Oct 2018.
+    details:
+      - I built the Rails rules engine that processed refinance applications across multiple U.S. states, encoding each state's regulatory logic.
+      - I integrated Stripe, Fannie Mae, DocuSign and Salesforce.
+  - key: earlier
+    org: Earlier roles
+    title: Engineer and founder
+    dates: 2010 to 2016
+    kind: earlier
+    start: 2010
+    end: 2017
+    seats: [0, 1, 5]
+    dither: true
+    aria: Earlier roles at LiveVox, KnowMe, Yuxi Global and TimweTech, 2010 to 2016, shown as one block. Mixed seats, including first engineer and founder.
+    about: LiveVox, KnowMe, Yuxi Global and TimweTech, shown as one block from 2010 to 2016.
+    details:
+      - Java and Spring Boot services, including a customer-facing SMS API at LiveVox.
+      - First engineer at KnowMe, where I rebuilt a Drupal MVP in Rails.
+      - Crawlers and parsing pipelines at Yuxi Global, and Java at TimweTech.
+      - Founder of 2 early startups.
+
+# The hatched band behind the 2 roles marked `overlap: true`.
+overlap:
+  label: Both at once, Oct 2018 to Sep 2020
+  start: 2018.75
+  end: 2020.75
+
+# The magnified studio years under the Reliable Coding lane. `at` is 0 to 1 across Jun 2025 to Nov 2026.
+studio:
+  title: Magnified studio years
+  note: Jun 2025 to Nov 2026. Each mark is a first commit, except Metronome Online, which marks its v0 prototype.
+  months:
+    - { label: Jun 2025, at: 0, align: l }
+    - { label: Jan 2026, at: 0.3948 }
+    - { label: Jul 2026, at: 0.7288 }
+    - { label: "Nov 2026, now", at: 1, align: r }
+  starts:
+    - { name: Metronome Online, date: "Sep 16, 2025", at: 0.1974, tier: s2 }
+    - { name: Outperformer OS, date: "Oct 25, 2025", at: 0.2694, tier: s1 }
+    - { name: MySituation, date: "Jul 24, 2026", at: 0.7712, tier: s2, align: r }
+    - { name: BlockBarking, date: "Nov 17, 2026", at: 0.9852, tier: s1, align: r }
+
+# The panel text when no skill and no role is selected.
+summary:
+  - "I've held 6 seats in startups since 2010: first engineer, backend engineer, lead engineer, director of operations, infrastructure engineer and founder."
+  - MightySignal and Lenda were acquired, Lenda by Reali. I worked at both at the same time from Oct 2018 to Sep 2020.
+  - Select a bar to read what I did in that role.
+
+# Evidence lines for the skills lens: which role, which skill, what I did.
+evidence:
+  - { lens: ai, role: rc, text: "MySituation runs on 4 model vendors behind one provider interface, and a failed model reply gets 1 repair attempt." }
+  - { lens: ai, role: rc, text: "Support Copilot cites the exact guideline text behind every reply, and an answer citing a passage the model was not given fails the request." }
+  - { lens: ai, role: rc, text: "Manifest Bestie keeps the LLM provider key out of the app. Apple App Attest proves each request comes from a genuine install, and a Cloudflare Worker verifies it at the edge." }
+  - { lens: ai, role: rc, text: "A voice and vision agent prototype streams microphone and camera over WebRTC (LiveKit) to a Python agent." }
+  - { lens: arch, role: rc, text: "In Outperformer OS, agents can propose architecture decisions, and a pre-commit linter refuses an Accepted record without a named human in its ratified_by field." }
+  - { lens: arch, role: rc, text: "In the voice and vision agent prototype, lint enforces 7 architecture layers, and the domain and application layers cannot import React, React Native or Expo." }
+  - { lens: arch, role: lenda, text: "I built the Rails rules engine that processed refinance applications across multiple U.S. states, encoding each state's regulatory logic." }
+  - { lens: arch, role: ms, text: "I replaced the in-house ranking scrapers with an API-driven ingestion pipeline." }
+  - { lens: infra, role: sum, text: "I moved production to Terraform across multi-region AWS and automated disaster recovery. Recovery time went from 8+ hours to under 2 hours." }
+  - { lens: infra, role: sum, text: "I hardened the Docker images, ran an internal registry on Harbor and built Jenkins pipelines for every environment." }
+  - { lens: infra, role: ms, text: "I cut AWS spend about 36%, from $14K to under $9K a month." }
+  - { lens: infra, role: ms, text: "I led a 1.5 TB+ MySQL move to managed RDS." }
+  - { lens: data, role: ms, text: "I led the data platform. It ingested about 10M App Store and Google Play pages a week." }
+  - { lens: data, role: ms, text: "SQL pipelines ran from MySQL into Redshift and Athena, and Airflow moved to managed Astronomer." }
+  - { lens: data, role: earlier, text: "At Yuxi Global I worked on crawlers and parsing pipelines." }
+  - { lens: product, role: bc, text: "I set the product roadmap with the CEO from customer-success interviews." }
+  - { lens: product, role: ms, text: "I built customer-facing data products, including enterprise reports for Adobe." }
+  - { lens: product, role: rc, text: "For BlockBarking I collected 333 verbatim quotes and scored 37 possible audiences on 6 criteria fixed before scoring." }
+  - { lens: product, role: rc, text: "On Metronome Online I retracted a growth attribution once the data showed the credited release had only changed analytics." }
+  - { lens: comp, role: bc, text: "I owned SOC 2 Type 2 certification end to end." }
+  - { lens: comp, role: sum, text: "I hardened the Docker images for a secure collaboration SaaS for family offices." }
+  - { lens: comp, role: lenda, text: "I encoded each state's regulatory logic in the rules engine." }
+  - { lens: comp, role: rc, text: "MySituation runs a crisis filter of 18 patterns before any model call, and a voice-and-claims checker fails the build on copy that oversells the product." }
+  - { lens: comp, role: rc, text: "Support Copilot handled 4 of 4 prompt-injection cases on a 44-scenario held-out evaluation." }
+  - { lens: found, role: rc, text: "BlockBarking's payment flow went live the day after its first commit. In 5 days it reached 38 commits, 12 merged pull requests and 41 test files." }
+  - { lens: found, role: rc, text: "I planned and built Support Copilot in 6 days, and Manifest Bestie in 1 month." }
+  - { lens: found, role: rc, text: "Metronome Online started as an AI-generated v0 prototype on Sep 16, 2025 and is now a production app." }
+  - { lens: found, role: earlier, text: "I was the first engineer at KnowMe, rebuilding a Drupal MVP in Rails, and I founded 2 early startups." }
+
+# The hero mosaic: product starts lit inside the founder row, and the alert tags.
+# A tag: text, seat row, year, side (-1 above the row, 1 below), minor (hidden on narrow screens).
+mosaic:
+  aria_label: "Career mosaic from 2010 to 2026 with one row per seat: first engineer, backend engineer, lead engineer, director of operations, infrastructure engineer and founder. Tags mark outcomes: first engineer at KnowMe, Lenda acquired by Reali, MightySignal acquired, AWS spend cut about 36%, SOC 2 Type 2, recovery time from 8+ hours to under 2 hours, and 4 live products."
+  caption: "Each lit cell is time I spent in that seat. The 2010 to 2016 block covers LiveVox, KnowMe, Yuxi Global, TimweTech and 2 early startups I founded, so its cells are dithered."
+  events: [2025.707, 2025.814, 2026.559, 2026.877]
+  tags:
+    - { text: First engineer at KnowMe, seat: 0, year: 2012.4, side: -1, minor: true }
+    - { text: Acquired by Reali, seat: 1, year: 2018.2, side: -1 }
+    - { text: Acquired, seat: 2, year: 2020.6, side: 1 }
+    - { text: "AWS spend cut ~36%", seat: 2, year: 2021.6, side: -1, minor: true }
+    - { text: SOC 2 Type 2, seat: 3, year: 2023.5, side: -1 }
+    - { text: "Recovery 8+ h to under 2 h", seat: 4, year: 2024.8, side: 1, minor: true }
+    - { text: 4 live products, seat: 5, year: 2026.1, side: -1 }

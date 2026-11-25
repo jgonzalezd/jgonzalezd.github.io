@@ -1,0 +1,12 @@
+# File tabs across the top of every page except the home page (which has its own section tabs).
+# The current page's tab is marked active; posts, tag and category pages add their own file tab.
+
+tabs:
+  - { url: /, name: index, ext: .rb }
+  - { url: /archives/, name: posts, ext: / }
+  - { url: /portfolio/, name: portfolio, ext: .md }
+  - { url: /about/, name: about, ext: .md }
+  - { url: /tags/, name: tags, ext: / }
+
+# Words per minute for the read time shown on posts.
+words_per_minute: 200

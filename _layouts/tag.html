@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{%- comment -%} jekyll-archives page for one tag (/tags/<name>/). {%- endcomment -%}
+<section class="listing" aria-labelledby="page-title">
+  <header class="list-head">
+    <p class="prompt" aria-hidden="true"><b>$</b> grep -l "tags:.*{{ page.title }}" _posts/*</p>
+    <h1 id="page-title">Posts tagged <span class="mono-word">{{ page.title }}</span></h1>
+    <p class="list-sub">This tag is on {{ page.posts.size }} {% if page.posts.size == 1 %}post{% else %}posts{% endif %}. See <a href="{{ '/tags/' | relative_url }}">all tags</a> or <a href="{{ '/archives/' | relative_url }}">all posts</a>.</p>
+  </header>
+  {% include jg-post-list.html posts=page.posts %}
+</section>

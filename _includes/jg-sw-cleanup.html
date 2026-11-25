@@ -1,0 +1,7 @@
+<script>
+  /* The site used to run Chirpy's service worker. Remove it and its caches for returning visitors. */
+  try {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+    if ('caches' in window) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy-') === 0) caches.delete(k); }); });
+  } catch (e) {}
+</script>

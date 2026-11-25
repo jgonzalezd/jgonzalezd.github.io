@@ -1,0 +1,5 @@
+{%- comment -%}
+  Post and page body. Turns Chirpy's image attributes {: w="1600" h="1000" } into real width and
+  height, and lazy-loads images. Captions are the _italic_ line right after an image (styled in pages.css).
+{%- endcomment -%}
+{{- include.html | replace: ' w="', ' width="' | replace: ' h="', ' height="' | replace: '<img src=', '<img loading="lazy" decoding="async" src=' -}}

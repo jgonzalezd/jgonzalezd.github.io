@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign keys = "" | split: "" -%}
+{%- for c in site.categories -%}
+  {%- capture k -%}{{ c[1].size | prepend: "000" | slice: -3, 3 }}::{{ c[0] }}{%- endcapture -%}
+  {%- assign keys = keys | push: k -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+<section class="listing" aria-labelledby="page-title">
+  <header class="list-head">
+    <p class="prompt" aria-hidden="true"><b>$</b> tree categories/</p>
+    <h1 id="page-title">Categories</h1>
+    <p class="list-sub">Posts grouped by category, largest first.</p>
+  </header>
+  {%- for k in keys %}
+  {%- assign parts = k | split: "::" -%}
+  {%- assign n = parts[0] | plus: 0 -%}
+  {%- capture curl -%}/categories/{{ parts[1] | slugify | url_encode }}/{%- endcapture %}
+  <section class="cat" aria-labelledby="c-{{ forloop.index }}">
+    <h2 class="cat-h" id="c-{{ forloop.index }}"><a href="{{ curl | relative_url }}">{{ parts[1] }}</a><span class="yr-n">{{ n }} {% if n == 1 %}post{% else %}posts{% endif %}</span></h2>
+    {%- assign cposts = site.categories[parts[1]] %}
+    {% include jg-post-list.html posts=cposts %}
+  </section>
+  {%- endfor %}
+</section>

@@ -1,0 +1,55 @@
+# Copy for the home page (layout: console) that is not career, delivery, product or console data.
+# Text fields accept Markdown unless noted. Copy rules: numerals, first person, sentence case, no hype.
+
+email: julian@reliable-coding.com
+linkedin: https://www.linkedin.com/in/reach-out-julian
+github: https://github.com/jgonzalezd
+availability: Open to senior, staff and architect roles. Remote, UTC−6, overlapping US working hours.
+
+# File tabs across the top; each opens a section of the page.
+tabs:
+  - { id: top, name: index, ext: .rb }
+  - { id: career, name: career, ext: .lanes }
+  - { id: delivery, name: delivery, ext: .pipeline }
+  - { id: products, name: products, ext: / }
+  - { id: writing, name: writing, ext: .log }
+  - { id: contact, name: contact, ext: .sh }
+
+# Links in the floating pill nav.
+pill:
+  - { href: "#career", label: Career }
+  - { href: "#delivery", label: Delivery }
+  - { href: "#products", label: Products }
+  - { href: "#writing", label: Writing }
+
+hero:
+  # each sentence starts on its own line
+  headline:
+    - I've held 6 seats in startups since 2010.
+    - Now I architect AI products.
+  lede: I'm Julian Gonzalez, a software architect with AI expertise. I've worked inside startups since 2010, and 2 of them were acquired. Since June 2025 I've run Reliable Coding, a product studio where Claude Code agents write most of the code and I own the specs, the architecture and the checks.
+
+career_statement:
+  lines: [16 years, in startups]
+  sub: Each lane is an organization, and my 2010 to 2016 roles share a single block. Select a skill to light the roles where I used it, or select a role to read what I did there.
+  debris_left: "✓ 6 seats\n✓ 2 acquired"
+  debris_right: "lane_001\nlane_002\nlane_003\nlane_004"
+
+writing:
+  title: Writing on architecture, testing and agents
+  count: 5
+  archive: { url: /archives/, label: See all posts }
+  # Shorter display titles, keyed by post URL, for titles that read badly in a list.
+  short_titles:
+    /posts/architecting-a-live-agent-with-livekit-my-findings-for-a-basic-rag-arcthitecture/: Architecting a Live Agent with LiveKit
+
+contact:
+  prompt: ./contact.sh --role architect
+  title: Email me about a senior, staff or architect role.
+
+footer:
+  line: Julian Gonzalez, software architect
+  links:
+    - { url: /portfolio/, label: Portfolio }
+    - { url: /archives/, label: Posts }
+    - { url: /about/, label: About }

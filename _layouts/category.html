@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{%- comment -%} jekyll-archives page for one category (/categories/<name>/). {%- endcomment -%}
+<section class="listing" aria-labelledby="page-title">
+  <header class="list-head">
+    <p class="prompt" aria-hidden="true"><b>$</b> ls categories/{{ page.title | slugify }}/</p>
+    <h1 id="page-title">Posts in <span class="mono-word">{{ page.title }}</span></h1>
+    <p class="list-sub">This category holds {{ page.posts.size }} {% if page.posts.size == 1 %}post{% else %}posts{% endif %}. See <a href="{{ '/categories/' | relative_url }}">all categories</a> or <a href="{{ '/archives/' | relative_url }}">all posts</a>.</p>
+  </header>
+  {% include jg-post-list.html posts=page.posts %}
+</section>

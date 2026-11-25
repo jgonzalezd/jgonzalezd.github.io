@@ -1,0 +1,121 @@
+# The products band on the home page (layout: console), in bento order.
+# Each item takes `span` of 12 columns on desktop. Text fields accept Markdown (**bold**).
+#   type: product  a screenshot window plus the lead fact (headline) and a short body
+#   type: figure   a pixel numeral with a caption and an optional small illustration (viz)
+#   type: text     a product without a public screenshot
+# Screenshots live in /assets/img/portfolio/.
+
+tiles: [S, H, I, P]
+title: Products I shipped with coding agents since June 2025
+lead: I'm the sole engineer on the studio's 4 live products. Each one leads with its fastest or largest measured fact.
+portfolio:
+  url: /portfolio/
+  label: Read the detailed portfolio
+
+items:
+  - type: product
+    id: p-metronome
+    span: 8
+    name: Metronome Online
+    headline: It reached 4,556 active users in the 30 days to Nov 22, 2026.
+    body: It is a free browser metronome from 40 to 300 BPM, in English and Spanish. It began as an AI-generated v0 prototype on Sep 16, 2025 and is now a production app with 32 specs, 19 architecture decision records and 105 test files that run before every deploy.
+    image: { file: metronome-online.webp, width: 1600, height: 1112, badge: live, alt: "Metronome Online with a tempo control set to 120 BPM, a time signature panel and Start and Tap buttons." }
+    link: { url: "https://metronomeonline.app", label: Open metronomeonline.app }
+
+  - type: figure
+    span: 4
+    value: "4,556"
+    caption: "**Active users in 30 days**, most from Google organic search."
+    viz:
+      kind: rows
+      cells: 36
+      rows:
+        - { filled: 9, label: "New users in June: 932" }
+        - { filled: 35, label: "New users in the 30 days to Nov 22: 3,549" }
+      key: about 100 new users
+
+  - type: figure
+    span: 4
+    value: 1 day
+    caption: "**From first commit to a live payment flow** for BlockBarking."
+    viz:
+      kind: calendar
+      first_weekday: 0
+      days: 30
+      outline: 17
+      filled: 18
+      key_outline: "Nov 17, first commit"
+      key_filled: "Nov 18, payments live"
+
+  - type: product
+    id: p-blockbarking
+    span: 8
+    name: BlockBarking
+    headline: Its payment flow went live the day after its first commit.
+    body: It is a noise player for people kept awake by a neighbor's dog, with the sound synthesized in the browser. In 5 days it reached 38 commits, 12 merged pull requests and 41 test files. I chose its first audience by scoring 37 candidates on 6 criteria fixed before scoring, using 333 verbatim quotes.
+    image: { file: blockbarking.webp, width: 1600, height: 1112, badge: live, alt: "BlockBarking home screen with the headline Sleep through the barking, a list of 5 sounds and a large Play dial." }
+    link: { url: "https://blockbarking.com", label: Open blockbarking.com }
+
+  - type: product
+    id: p-mysituation
+    span: 8
+    name: MySituation
+    headline: It runs on 4 model vendors behind one provider interface.
+    body: It is an AI web app for someone stuck on a hard personal decision. A crisis filter of 18 patterns runs before any model call. One zod schema produces both the response validator and the JSON Schema sent to the model, and a voice-and-claims checker fails the build on copy that oversells the product.
+    image: { file: mysituation-landing.webp, width: 1600, height: 1000, badge: live, alt: "MySituation landing page with the headline Think through a hard decision without going in circles and a text box for describing a situation." }
+    link: { url: "https://mysituation.app", label: Open mysituation.app }
+
+  - type: figure
+    span: 4
+    value: "33"
+    caption: "**Eval cases in MySituation**, 10 of them safety cases, graded by deterministic checkers and a model judge."
+    viz:
+      kind: dots
+      count: 33
+      marked: 10
+      columns: 11
+      key: eval case
+      key_marked: safety case
+
+  - type: figure
+    span: 4
+    value: 1 month
+    long: true
+    caption: "**To build Manifest Bestie** with Claude Code agents, Expo and React Native."
+    viz:
+      kind: flow
+      nodes:
+        - { glyph: phone, label: App, ratio: "0 0 7 8" }
+        - { glyph: key, label: Worker, ratio: "0 0 8 4", hold: true }
+        - { glyph: chip, label: Model, ratio: "0 0 7 7" }
+      key: the provider key stays in the Worker
+
+  - type: product
+    id: p-manifest
+    span: 8
+    name: Manifest Bestie
+    headline: I built it for a client in 1 month, and it is on the App Store.
+    body: It is an AI affirmations app for iPhone. The LLM provider key never ships in the app. Apple App Attest proves each request comes from a genuine install, and a Cloudflare Worker verifies it at the edge before calling the model.
+    image: { file: manifest-bestie-app-store.webp, width: 1600, height: 1356, badge: app store, alt: "Manifest Bestie App Store page showing a butterfly icon and 4 iPhone screenshots of an affirmations app." }
+    link: { url: "https://apps.apple.com/us/app/manifest-bestie/id6759116971", label: Open on the App Store }
+
+  - type: text
+    id: p-copilot
+    span: 6
+    name: Support Copilot
+    headline: I planned and built Support Copilot in 6 days.
+    body: It drafts a support team's replies from the organization's own guidelines and cites the exact guideline text behind every reply. Retrieval combines pgvector and Postgres full-text search and reranks the top 40 passages. It is a Rails 8.1 JSON API with Vue 3.
+    minis:
+      - { value: "0", label: invented policy facts }
+      - { value: "4.8 s", label: answer time at p95 }
+      - { value: "4/4", label: prompt-injection cases handled }
+    status: Measured on a 44-scenario held-out evaluation. Deployed internally at a clinic, so there is no public link.
+
+  - type: text
+    id: p-outperformer
+    span: 6
+    name: Outperformer OS
+    headline: It has 374 automated tests across RSpec, Minitest and Vitest.
+    dots: 374
+    body: It is a daily app for people who keep planning and never ship, in development with a public waitlist, built as a Rails 8 monolith with Inertia and React 19. Agents can propose architecture decisions, and a pre-commit linter refuses an Accepted record without a named human in its ratified_by field.
+    link: { url: "https://outperformeros.com", label: Open outperformeros.com }

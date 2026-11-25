@@ -1,0 +1,21 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+file_tab: 404.html
+sitemap: false
+---
+<section class="e404" aria-labelledby="page-title">
+  <div class="term e404-term">
+    <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+    <p class="prompt"><b>$</b> open <span id="nfPath">this address</span></p>
+    <p class="e404-err">open: no such file or directory</p>
+    <p class="px e404-code" aria-hidden="true"><span class="ln">Exit code</span><span class="ln">404</span></p>
+    <h1 id="page-title">Page not found</h1>
+    <p class="e404-text">The address may be mistyped, or the page may have moved when the site was redesigned. The home page and the post archive link to everything here.</p>
+    <div class="cta-row">
+      <a class="btn" href="{{ '/' | relative_url }}"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span><span class="lbl">Go to the home page</span></a>
+      <a class="btn btn-plain" href="{{ '/archives/' | relative_url }}">See all posts</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign keys = "" | split: "" -%}
+{%- for t in site.tags -%}
+  {%- capture k -%}{{ t[1].size | prepend: "000" | slice: -3, 3 }}::{{ t[0] }}{%- endcapture -%}
+  {%- assign keys = keys | push: k -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+<section class="listing" aria-labelledby="page-title">
+  <header class="list-head">
+    <p class="prompt" aria-hidden="true"><b>$</b> ls tags/ | sort --by=posts</p>
+    <h1 id="page-title">Tags</h1>
+    <p class="list-sub">Every tag used on this site, with how many posts carry it. Select a tag to list its posts.</p>
+  </header>
+  <ul class="tagcloud">
+    {%- for k in keys %}
+    {%- assign parts = k | split: "::" -%}
+    {%- assign n = parts[0] | plus: 0 -%}
+    {%- capture turl -%}/tags/{{ parts[1] | slugify | url_encode }}/{%- endcapture %}
+    <li><a href="{{ turl | relative_url }}"><span class="tc-name">{{ parts[1] }}</span><span class="tc-n" aria-label="{{ n }} {% if n == 1 %}post{% else %}posts{% endif %}">{{ n }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>

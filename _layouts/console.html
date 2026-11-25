@@ -1,0 +1,381 @@
+{%- comment -%}
+  Home page layout "Console": the site rendered as an IDE with a Ruby irb session.
+  Content lives in _data/home.yml, career.yml, delivery.yml, products.yml and console.yml.
+  Styles: assets/css/console.css. Behaviour: assets/js/console.js, which reads #site-data.
+  Every other page keeps the Chirpy theme layouts.
+{%- endcomment -%}
+{%- assign H = site.data.home -%}
+{%- assign K = site.data.career -%}
+{%- assign D = site.data.delivery -%}
+{%- assign P = site.data.products -%}
+{%- assign y0 = K.range.start -%}
+{%- assign yn = K.range.end | minus: K.range.start -%}
+{%- if paginator and paginator.page > 1 -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Posts moved to the archive</title>
+<link rel="canonical" href="{{ '/archives/' | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ '/archives/' | relative_url }}">
+</head>
+<body><p>Older posts are listed in the <a href="{{ '/archives/' | relative_url }}">archive</a>.</p></body>
+</html>
+{%- else -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title | default: site.title }}</title>
+{% seo title=false %}
+<meta name="theme-color" content="#041114">
+<meta name="color-scheme" content="dark">
+{% include favicons.html %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Host+Grotesk:wght@300..600&amp;family=Workbench:BLED,SCAN@0..100,-53..100&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/console.css' | relative_url }}">
+{% include jg-sw-cleanup.html %}
+<script>try{if(sessionStorage.getItem('jg-booted'))document.documentElement.classList.add('booted')}catch(e){}</script>
+<script src="{{ '/assets/js/console.js' | relative_url }}" defer></script>
+</head>
+<body>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <svg class="boot-logo px-svg" data-px="jg" viewBox="0 0 11 7" aria-hidden="true"></svg>
+    <p style="--d:0s"><b>LOAD</b> architecture <i>// since 2010</i></p>
+    <p style="--d:.15s"><b>LOAD</b> agents <i>// claude_code</i></p>
+    <p style="--d:.3s"><b>LOAD</b> checks <i>// spec, tests, layers, gates</i></p>
+    <p class="boot-bar" style="--d:.25s"><span></span>100%</p>
+    <p style="--d:1s">Boot complete. <b>Exit code 0</b></p>
+  </div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="ide-top">
+  <nav class="tabs" aria-label="Sections">
+    {%- for t in H.tabs %}
+    <a class="tab" href="#{{ t.id }}" data-sec="{{ t.id }}"><span>{{ t.name }}<span class="ext">{{ t.ext }}</span></span><i class="prog"></i></a>
+    {%- endfor %}
+  </nav>
+  <button class="irb-btn" type="button" id="irbOpen" aria-controls="console" aria-expanded="false" aria-label="Show console" title="Show console"><i aria-hidden="true"></i><span class="irb-lbl">Show console</span></button>
+</header>
+
+<aside class="console" id="console" aria-label="Ruby console that narrates this page">
+  <div class="console-head">
+    <span class="console-tab">irb.session</span>
+    <button class="console-x" type="button" id="irbClose">Hide console</button>
+  </div>
+  <ol class="console-body" id="consoleBody"></ol>
+</aside>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero-text wrap">
+      <div class="hero-h"><h1 id="h1">{% for s in H.hero.headline %}<span class="s">{{ s }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</h1></div>
+      <div class="hero-side" data-copyscope>
+        <p class="lede">{{ H.hero.lede }}</p>
+        <p class="avail"><i aria-hidden="true"></i>{{ H.availability }}</p>
+        <p class="addr-line">$ <span class="addr">{{ H.email }}</span></p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:{{ H.email }}"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span><span class="lbl">Email Julian</span></a>
+          <button class="btn btn-ghost" type="button" data-copy><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="copy" viewBox="0 0 7 7"></svg></span><span class="lbl">Copy email address</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mosaic" id="mosaic" role="img" aria-label="{{ K.mosaic.aria_label }}">
+      <canvas class="mz-back" aria-hidden="true"></canvas>
+      <canvas class="mz-front" aria-hidden="true"></canvas>
+      <div class="mz-labels" aria-hidden="true"></div>
+      <div class="mz-years" aria-hidden="true"></div>
+      <div class="mz-tags" aria-hidden="true"></div>
+      <div class="mz-check" aria-hidden="true"><canvas></canvas><span class="lbl">CHECK</span></div>
+      <div class="mz-read" aria-hidden="true"></div>
+    </div>
+    <p class="mz-cap wrap"><span>{{ K.mosaic.caption }}</span></p>
+  </section>
+
+  <section class="career" id="career" aria-labelledby="h-career">
+    <div class="stmt-wrap wrap">
+      <div class="stmt">
+        <span class="band" aria-hidden="true"></span>
+        <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+        <h2 class="px" id="h-career" data-decode>{% for l in H.career_statement.lines %}<span class="ln">{{ l }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</h2>
+        <p class="stmt-sub">{{ H.career_statement.sub }}</p>
+      </div>
+      <span class="debris" aria-hidden="true" style="left:4%;top:44px">{{ H.career_statement.debris_left }}</span>
+      <span class="debris" aria-hidden="true" style="right:5%;bottom:40px">{{ H.career_statement.debris_right }}</span>
+    </div>
+
+    <div class="wrap">
+      <div class="pane">
+        <div class="pane-head">
+          <span class="pane-file">career.lanes</span>
+          <span class="pane-meta">{{ y0 }}..{{ K.range.end | minus: 1 }}</span>
+          <ul class="legend" aria-label="Colour shows the kind of seat">
+            {%- for k in K.kinds %}
+            <li data-kind="{{ k[0] }}"><i class="sw"></i>{{ k[1] }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="lens">
+          <span class="lens-label" id="lens-label">Show where I used</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lens-label" id="chips"></div>
+        </div>
+
+        <div class="graph" id="graph" style="--y0:{{ y0 }};--yn:{{ yn }}">
+          <div class="g-cur" aria-hidden="true"><span></span></div>
+          {%- assign in_group = false -%}
+          {%- for r in K.roles -%}
+          {%- if in_group and r.overlap != true %}
+          </div>
+          {%- assign in_group = false -%}
+          {%- endif -%}
+          {%- if r.overlap and in_group == false %}
+          <div class="group" style="--gs:{{ K.overlap.start }};--ge:{{ K.overlap.end }}">
+            <span class="gl" aria-hidden="true">{{ K.overlap.label }}</span>
+          {%- assign in_group = true -%}
+          {%- endif %}
+          <div class="lane" data-role="{{ r.key }}" data-kind="{{ r.kind }}">
+            <div class="lane-name"><b>{{ r.org }}</b><small>{{ r.dates }}</small></div>
+            <div class="track">
+              <button class="bar{% if r.title_outside %} out{% endif %}" type="button" data-role="{{ r.key }}" data-kind="{{ r.kind }}" aria-pressed="false" style="--s:{{ r.start }};--e:{{ r.end }}" aria-label="{% if r.aria %}{{ r.aria }}{% else %}{{ r.org }}, {{ r.title | downcase }}, {{ r.dates }}. {{ K.kinds[r.kind] }} seat.{% if r.aria_extra %} {{ r.aria_extra }}{% endif %}{% endif %} Show role details."><span class="glow"></span><span class="fill"></span><span class="ttl">{{ r.title }}</span>{% if r.acquired %}<span class="atag" aria-hidden="true">{{ r.acquired }}</span>{% endif %}</button>
+            </div>
+          </div>
+          {%- if forloop.first %}
+          {%- assign c1 = r.start | minus: y0 | divided_by: yn | times: 100 | round: 1 -%}
+          {%- assign c2 = r.end | minus: y0 | divided_by: yn | times: 100 | round: 1 %}
+          <div class="conn-row" aria-hidden="true">
+            <span></span>
+            <svg class="conn" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="{{ c1 }},0 {{ c2 }},0 100,100 0,100"/></svg>
+          </div>
+          <div class="inset-row">
+            <div class="inset-note"><b>{{ K.studio.title }}</b>{{ K.studio.note }}</div>
+            <div class="inset" role="group" aria-label="{{ K.studio.title }} of {{ r.org }}">
+              <div class="axis" aria-hidden="true"></div>
+              {%- for m in K.studio.months %}
+              <span class="mo{% if m.align %} {{ m.align }}{% endif %}" aria-hidden="true" style="--m:{{ m.at }}">{{ m.label }}</span>
+              {%- endfor %}
+              <ol class="starts" aria-label="Product starts in date order">
+                {%- for s in K.studio.starts %}
+                <li class="{{ s.tier }}{% if s.align %} {{ s.align }}{% endif %}" style="--p:{{ s.at }}"><div class="lbl"><b>{{ s.name }}</b><span>{{ s.date }}</span></div></li>
+                {%- endfor %}
+              </ol>
+            </div>
+          </div>
+          {%- endif -%}
+          {%- endfor -%}
+          {%- if in_group %}
+          </div>
+          {%- endif %}
+          <div class="axis-row" aria-hidden="true">
+            <span></span>
+            <div class="years">{% for y in (y0..K.range.end) %}{% assign odd = y | minus: y0 | modulo: 2 %}{% if odd == 0 and y < K.range.end %}<span style="--y:{{ y }}">{{ y }}</span>{% endif %}{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="lpanel" id="panel" aria-live="polite" aria-atomic="true">
+          <div><h3>All skills</h3><p class="sub">Select a skill above to see where I used it.</p></div>
+          <ul>
+            {%- for line in K.summary %}
+            <li class="plain">{{ line }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+      </div>
+      <div class="sr-wrap"><table id="a11y-table">
+        <caption>Career roles, newest first, with the skills used in each</caption>
+        <thead><tr><th>Organization</th><th>Role</th><th>Dates</th><th>Kind of seat</th><th>Skills used</th></tr></thead>
+        <tbody>
+          {%- for r in K.roles %}
+          {%- assign skills = "" -%}
+          {%- for l in K.lenses -%}
+            {%- assign hits = K.evidence | where: "lens", l.key | where: "role", r.key -%}
+            {%- if hits.size > 0 -%}{%- if skills != "" -%}{%- assign skills = skills | append: ", " -%}{%- endif -%}{%- assign skills = skills | append: l.label -%}{%- endif -%}
+          {%- endfor %}
+          <tr><td>{{ r.org }}</td><td>{{ r.title }}</td><td>{{ r.dates }}</td><td>{{ K.kinds[r.kind] }}</td><td>{{ skills | default: "None listed" }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="delivery" id="delivery" aria-labelledby="h-delivery">
+    <div class="stmt-wrap wrap">
+      <div class="stmt">
+        <span class="band" aria-hidden="true"></span>
+        <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+        <p class="px" data-decode>{% for l in D.statement %}<span class="ln">{{ l }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</p>
+      </div>
+      <span class="debris" aria-hidden="true" style="left:3%;bottom:56px">{{ D.statement_debris.left }}</span>
+      <span class="debris" aria-hidden="true" style="right:4%;top:52px">{{ D.statement_debris.right }}</span>
+    </div>
+
+    <div class="wrap">
+      <div class="deck-track" id="deckTrack">
+        <div class="deck" id="deck" data-mode="stack">
+          <div class="rail">
+            <h2 id="h-delivery">{{ D.title }}</h2>
+            <p class="intro">{{ D.intro }}</p>
+            <div class="stages" role="tablist" aria-label="Delivery stages" id="stages">
+              <span class="packet" id="packet" aria-hidden="true"></span>
+              {%- for s in D.stages %}
+              <button class="st" type="button" role="tab" id="t{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="card{{ forloop.index }}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"><span class="st-n">{{ forloop.index }}</span><span class="st-name">{{ s.name }}</span><span class="st-sum">{{ s.summary }}</span><svg class="st-mk{% if s.result %} live{% endif %} px-svg" data-px="{% if s.result %}dot{% else %}x{% endif %}" viewBox="0 0 7 7" aria-hidden="true"></svg></button>
+              {%- endfor %}
+            </div>
+          </div>
+          <div class="stack" id="stack">
+            {%- for s in D.stages %}
+            <article class="card{% if s.result %} ok{% endif %}" id="card{{ forloop.index }}" role="tabpanel" aria-labelledby="t{{ forloop.index }}" data-tone="{% if s.result %}live{% else %}refuse{% endif %}">
+              <div class="card-in">
+                <header class="card-head"><svg class="px-svg" data-px="{{ s.icon }}" viewBox="0 0 8 8" aria-hidden="true"></svg><h3>{{ s.name }}</h3><span class="atag{% if s.result %} live{% endif %}" aria-hidden="true">{{ s.tag }}</span></header>
+                <div class="card-body">
+                  <div>
+                    <p class="rule">{{ s.rule }}</p>
+                    <p class="refused"><b>{% if s.result %}Result:{% else %}Refused:{% endif %}</b> {{ s.result | default: s.refuses }}.</p>
+                    <p class="from">Comes from {{ s.from | markdownify | remove: "<p>" | remove: "</p>" | strip }}.</p>
+                  </div>
+                  <div class="card-side">
+                    <dl class="figs">{% for f in s.figures %}<dt>{% if f.code %}<code>{{ f.value }}</code>{% else %}{{ f.value }}{% endif %}</dt><dd>{{ f.label }}</dd>{% endfor %}</dl>
+                  </div>
+                </div>
+              </div>
+            </article>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" aria-atomic="true" id="stageLive"></p>
+    </div>
+  </section>
+
+  <section class="mint" id="products" aria-labelledby="h-products">
+    <canvas class="edge top" aria-hidden="true"></canvas>
+    <div class="wrap mint-in">
+      <div class="tiles" aria-hidden="true">
+        {%- for t in P.tiles %}<span class="tile" data-decode-tile>{{ t }}</span>{% endfor -%}
+      </div>
+      <h2 id="h-products">{{ P.title }}</h2>
+      <p class="lead">{{ P.lead }}</p>
+
+      <div class="bento">
+        {%- for it in P.items %}
+        {%- case it.type %}
+        {%- when "product" %}
+        <article class="tbox b{{ it.span }} prod" id="{{ it.id }}">
+          <div class="win"><div class="win-bar"><span>{{ it.image.file }}</span><i>{{ it.image.badge }}</i></div><img src="{{ '/assets/img/portfolio/' | append: it.image.file | relative_url }}" width="{{ it.image.width }}" height="{{ it.image.height }}" loading="lazy" decoding="async" alt="{{ it.image.alt }}"></div>
+          <div>
+            <span class="name">{{ it.name }}</span>
+            <h3>{{ it.headline }}</h3>
+            <p>{{ it.body }}</p>
+            <a class="pbtn" href="{{ it.link.url }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span>{{ it.link.label }}</a>
+          </div>
+        </article>
+        {%- when "figure" %}
+        <div class="tbox b{{ it.span }} num">
+          <p class="big{% if it.long %} long{% endif %}">{{ it.value }}</p>
+          <p class="cap">{{ it.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          {%- assign v = it.viz %}
+          {%- case v.kind %}
+          {%- when "rows" %}
+          <div class="rows" aria-hidden="true">{% for row in v.rows %}<div>{% for c in (1..v.cells) %}<i{% if c <= row.filled %} class="on"{% endif %}></i>{% endfor %}<span>{{ row.label }}</span></div>{% endfor %}</div>
+          <p class="vkey" aria-hidden="true"><span><i></i>{{ v.key }}</span></p>
+          {%- when "calendar" %}
+          {%- assign wd = "S,M,T,W,T,F,S" | split: "," %}
+          <div class="viz viz-cal" aria-hidden="true">{% for d in wd %}<i class="e">{{ d }}</i>{% endfor %}{% if v.first_weekday > 0 %}{% for b in (1..v.first_weekday) %}<i class="e"></i>{% endfor %}{% endif %}{% for d in (1..v.days) %}<i{% if d == v.outline %} class="mk"{% elsif d == v.filled %} class="on"{% endif %}>{{ d }}</i>{% endfor %}</div>
+          <p class="vkey" aria-hidden="true"><span><i class="o"></i>{{ v.key_outline }}</span><span><i></i>{{ v.key_filled }}</span></p>
+          {%- when "dots" %}
+          <div class="viz" style="grid-template-columns:repeat({{ v.columns }},minmax(0,1fr));max-width:260px" aria-hidden="true">{% for d in (1..v.count) %}<i class="{% if d <= v.marked %}alt{% else %}on{% endif %}"></i>{% endfor %}</div>
+          <p class="vkey" aria-hidden="true"><span><i></i>{{ v.key }}</span><span><i class="r"></i>{{ v.key_marked }}</span></p>
+          {%- when "flow" %}
+          <div class="flow" aria-hidden="true">{% for n in v.nodes %}{% unless forloop.first %}<i class="wire"></i>{% endunless %}<span class="node{% if n.hold %} key{% endif %}"><svg class="px-svg" data-px="{{ n.glyph }}" viewBox="{{ n.ratio }}"></svg>{{ n.label }}</span>{% endfor %}</div>
+          <p class="vkey" aria-hidden="true"><span><i></i>{{ v.key }}</span></p>
+          {%- endcase %}
+        </div>
+        {%- when "text" %}
+        <article class="tbox b{{ it.span }} txt" id="{{ it.id }}">
+          <span class="name">{{ it.name }}</span>
+          <h3>{{ it.headline }}</h3>
+          {%- if it.dots %}
+          <div class="dots374" id="dots374" aria-hidden="true">{% for d in (1..it.dots) %}<i></i>{% endfor %}</div>
+          {%- endif %}
+          <p>{{ it.body }}</p>
+          {%- if it.minis %}
+          <div class="minis">{% for m in it.minis %}<div><b>{{ m.value }}</b><span>{{ m.label }}</span></div>{% endfor %}</div>
+          {%- endif %}
+          {%- if it.status %}
+          <p class="status">{{ it.status }}</p>
+          {%- endif %}
+          {%- if it.link %}
+          <a class="pbtn" href="{{ it.link.url }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span>{{ it.link.label }}</a>
+          {%- endif %}
+        </article>
+        {%- endcase %}
+        {%- endfor %}
+      </div>
+      <p class="more"><a class="pbtn" href="{{ P.portfolio.url | relative_url }}"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span>{{ P.portfolio.label }}</a></p>
+    </div>
+    <canvas class="edge bot" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="sec writing" id="writing" aria-labelledby="h-writing">
+    <div class="wrap">
+      <span class="sec-file" aria-hidden="true">tail -n {{ H.writing.count }} writing.log</span>
+      <h2 class="sec-h" id="h-writing">{{ H.writing.title }}</h2>
+      <ol class="log">
+        {%- for post in site.posts limit: H.writing.count %}
+        {%- assign short = H.writing.short_titles[post.url] %}
+        <li><a href="{{ post.url | relative_url }}"><span class="d">{{ post.date | date: "%Y-%m-%d" }}</span><span class="t">{{ short | default: post.title | escape }}</span><svg class="go px-svg" data-px="plus" viewBox="0 0 7 7" aria-hidden="true"></svg></a></li>
+        {%- endfor %}
+      </ol>
+      <p class="more log-more"><a class="btn btn-plain" href="{{ H.writing.archive.url | relative_url }}">{{ H.writing.archive.label }}</a></p>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div class="term" data-copyscope>
+        <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+        <p class="prompt" aria-hidden="true"><b>$</b> {{ H.contact.prompt }}</p>
+        <h2 id="h-contact">{{ H.contact.title }}</h2>
+        <span class="addr">{{ H.email }}</span>
+        <div class="cta-row">
+          <a class="btn" href="mailto:{{ H.email }}"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span><span class="lbl">Email Julian</span></a>
+          <button class="btn btn-ghost" type="button" data-copy><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="copy" viewBox="0 0 7 7"></svg></span><span class="lbl">Copy email address</span></button>
+        </div>
+        <p class="avail"><i aria-hidden="true"></i>{{ H.availability }}</p>
+        <p class="links"><a href="{{ H.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><a href="{{ H.github }}" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <svg class="px-svg" data-px="jg" viewBox="0 0 11 7" aria-hidden="true"></svg>
+    <span>{{ H.footer.line }}</span>
+    <nav class="foot-nav" aria-label="More on this site">{% for l in H.footer.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% endfor %}</nav>
+    <span class="exit" aria-hidden="true">Exit code 0</span>
+  </div>
+</footer>
+
+<nav class="pill away" id="pill" aria-label="Quick links">
+  <a class="home" href="#top"><svg class="px-svg" data-px="jg" viewBox="0 0 11 7" aria-hidden="true"></svg><span>Julian Gonzalez</span></a>
+  {%- for l in H.pill %}
+  <a class="lk" href="{{ l.href }}">{{ l.label }}</a>
+  {%- endfor %}
+  <a class="go" href="mailto:{{ H.email }}"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span><span>Email Julian</span></a>
+</nav>
+
+<p class="sr-only" role="status" id="status"></p>
+
+<script type="application/json" id="site-data">{"career":{{ K | jsonify }},"delivery":{{ D | jsonify }},"console":{{ site.data.console | jsonify }},"posts":[{% for post in site.posts limit: H.writing.count %}{"date":{{ post.date | date: "%Y-%m-%d" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+</body>
+</html>
+{%- endif -%}

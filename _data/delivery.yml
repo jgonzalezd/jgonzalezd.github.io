@@ -1,0 +1,79 @@
+# The 6 stages of "How a change reaches production in my studio" (home page, layout: console).
+# `from` and `rule` accept Markdown (**bold**). `refuses` is the case the stage's check refuses;
+# the last stage has a `result` instead. `tag` is the short alert tag on the card.
+# `icon` names a pixel glyph in assets/js/console.js (spec, fail, layers, gate, human, live).
+
+statement:
+  - Agents write
+  - most of the code.
+  - I own the checks.
+statement_debris:
+  left: "tdd-guard on\nspecs name their tests"
+  right: "✓ 105 test files\n✓ 18 decision records"
+
+title: How a change reaches production in my studio
+intro: Each stage has a check that can refuse an agent's change. Select a stage to read its rule.
+
+stages:
+  - key: spec
+    name: Spec
+    summary: Names its tests
+    icon: spec
+    rule: A spec ships with every behavior change, and a linter requires each spec to name its tests.
+    refuses: a spec that names no tests
+    tag: "Refused: spec names no tests"
+    from: "**MySituation** and **Metronome Online**"
+    figures:
+      - { value: "42", label: specs in MySituation }
+      - { value: "32", label: specs in Metronome Online }
+  - key: failing_test
+    name: Failing test first
+    summary: Before any code
+    icon: fail
+    rule: tdd-guard stops an agent from writing code before a failing test exists.
+    refuses: code written before a failing test exists
+    tag: "Refused: no failing test yet"
+    from: "**Metronome Online**"
+    figures:
+      - { value: tdd-guard, code: true, label: the check that blocks the agent }
+  - key: layers
+    name: Change inside the layers
+    summary: Agent writes it
+    icon: layers
+    rule: The agent writes the change inside the architecture's layers, and lint enforces them. The domain and application layers cannot import React, React Native or Expo, and screens cannot use 14 raw React Native components, so the agent builds from the design system.
+    refuses: a domain or application layer that imports React, React Native or Expo, and a screen that uses a raw React Native component
+    tag: "Refused: crosses a layer"
+    from: "the **voice and vision agent** prototype"
+    figures:
+      - { value: "7", label: layers enforced by lint }
+      - { value: "14", label: raw React Native components screens cannot use }
+  - key: gates
+    name: Gates
+    summary: Before every deploy
+    icon: gate
+    rule: Type checks, the spec checker and the test suite run before every deploy. A voice-and-claims checker fails the build on copy that oversells the product.
+    refuses: a build that fails a type check, the spec checker or a test, or that carries copy that oversells the product
+    tag: "Refused: fails a gate"
+    from: "**Metronome Online** and **MySituation**"
+    figures:
+      - { value: "105", label: test files run before every deploy in Metronome Online }
+  - key: human_decides
+    name: A human decides
+    summary: Ratifies decisions
+    icon: human
+    rule: An agent can propose an architecture decision. A pre-commit linter refuses an Accepted record without a named human in its ratified_by field.
+    refuses: an Accepted decision record with no named human in ratified_by
+    tag: "Refused: no ratified_by"
+    from: "**Outperformer OS**"
+    figures:
+      - { value: "18", label: decision records in Outperformer OS }
+  - key: production
+    name: Production
+    summary: Real users
+    icon: live
+    rule: The change reaches live products with real users.
+    result: live products with real users
+    tag: "Live: real users"
+    from: "**Metronome Online**"
+    figures:
+      - { value: "4,556", label: "active users in the 30 days to Nov 22, 2026" }

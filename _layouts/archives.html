@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="listing" aria-labelledby="page-title">
+  <header class="list-head">
+    <p class="prompt" aria-hidden="true"><b>$</b> git log --date=short --format="%ad %s" _posts/</p>
+    <h1 id="page-title">All posts</h1>
+    <p class="list-sub">Every post on this site, newest first, grouped by year. Browse by <a href="{{ '/tags/' | relative_url }}">tag</a> or by <a href="{{ '/categories/' | relative_url }}">category</a>.</p>
+  </header>
+  {%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {%- for y in by_year %}
+  <section class="year" aria-labelledby="y-{{ y.name }}">
+    <h2 class="yr" id="y-{{ y.name }}">{{ y.name }}<span class="yr-n">{{ y.items.size }} {% if y.items.size == 1 %}post{% else %}posts{% endif %}</span></h2>
+    {% include jg-post-list.html posts=y.items datefmt="%m-%d" %}
+  </section>
+  {%- endfor %}
+</section>

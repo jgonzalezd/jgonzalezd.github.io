@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{%- assign wpm = site.data.nav.words_per_minute | default: 200 -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | plus: wpm | minus: 1 | divided_by: wpm -%}
+{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+{%- assign pub = page.date | date: "%Y-%m-%d" -%}
+{%- assign upd = page.last_modified_at | date: "%Y-%m-%d" -%}
+<article class="post read" aria-labelledby="post-title">
+  <header class="post-head">
+    {%- if page.categories.size > 0 %}
+    <p class="crumbs">{% for c in page.categories %}{% capture curl %}/categories/{{ c | slugify | url_encode }}/{% endcapture %}<a href="{{ curl | relative_url }}">{{ c }}</a>{% unless forloop.last %}<span aria-hidden="true">/</span>{% endunless %}{% endfor %}</p>
+    {%- endif %}
+    <h1 id="post-title">{% include jg-title.html t=page.title %}</h1>
+    {%- if page.description %}
+    <p class="post-desc">{{ page.description }}</p>
+    {%- endif %}
+    <dl class="post-meta">
+      <div><dt>Published</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ pub }}</time></dd></div>
+      {%- if page.last_modified_at and upd != pub %}
+      <div><dt>Updated</dt><dd><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ upd }}</time></dd></div>
+      {%- endif %}
+      <div><dt>Read time</dt><dd>{{ mins }} min</dd></div>
+    </dl>
+    {%- if page.tags.size > 0 %}
+    <ul class="tagchips" aria-label="Tags">{% for t in page.tags %}{% capture turl %}/tags/{{ t | slugify | url_encode }}/{% endcapture %}<li><a href="{{ turl | relative_url }}">{{ t }}</a></li>{% endfor %}</ul>
+    {%- endif %}
+  </header>
+
+  <div class="prose" id="prose">
+{% include jg-content.html html=content %}
+  </div>
+
+  <nav class="post-nav" aria-label="Older and newer posts">
+    {%- if page.previous %}
+    <a class="pn prev" href="{{ page.previous.url | relative_url }}"><span class="pn-k">Older post</span><span class="pn-t">{% include jg-title.html t=page.previous.title %}</span></a>
+    {%- else %}
+    <span class="pn pn-empty"></span>
+    {%- endif %}
+    {%- if page.next %}
+    <a class="pn next" href="{{ page.next.url | relative_url }}"><span class="pn-k">Newer post</span><span class="pn-t">{% include jg-title.html t=page.next.title %}</span></a>
+    {%- endif %}
+  </nav>
+
+  <div class="post-cta">
+    {% include jg-email-cta.html %}
+  </div>
+</article>
