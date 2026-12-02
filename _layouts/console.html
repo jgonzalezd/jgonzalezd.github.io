@@ -312,7 +312,9 @@
           {%- if it.status %}
           <p class="status">{{ it.status }}</p>
           {%- endif %}
-          {%- if it.link %}
+          {%- if it.links %}
+          <div class="pbtns">{% for l in it.links %}{% assign first = l.url | slice: 0 %}<a class="pbtn" {% if first == "/" %}href="{{ l.url | relative_url }}"{% else %}href="{{ l.url }}" target="_blank" rel="noopener"{% endif %}><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span>{{ l.label }}</a>{% endfor %}</div>
+          {%- elsif it.link %}
           <a class="pbtn" href="{{ it.link.url }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg class="px-svg" data-px="plus" viewBox="0 0 7 7"></svg></span>{{ it.link.label }}</a>
           {%- endif %}
         </article>

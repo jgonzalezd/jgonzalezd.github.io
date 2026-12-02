@@ -9,7 +9,7 @@ I build software products as a one-person studio, Reliable Coding. Claude Code a
 
 Each project below covers 3 things: what it does for the person using it, the AI engineering inside it, and how agents built it.
 
-[MySituation](#mysituation) · [Metronome Online](#metronome-online) · [BlockBarking](#blockbarking) · [Manifest Bestie](#manifest-bestie) · [Outperformer OS](#outperformer-os) · [Voice and vision agent](#voice-and-vision-agent-on-livekit) · [X to Obsidian](#x-to-obsidian)
+[MySituation](#mysituation) · [Metronome Online](#metronome-online) · [BlockBarking](#blockbarking) · [Manifest Bestie](#manifest-bestie) · [Outperformer OS](#outperformer-os) · [Voice and vision agent](#voice-and-vision-agent-on-livekit) · [X to Obsidian](#x-to-obsidian) · [YouTube Comments Extractor](#youtube-comments-extractor)
 
 ## MySituation
 
@@ -142,8 +142,29 @@ A mobile app that listens, looks and talks back. An Expo client streams the micr
 
 ## X to Obsidian
 
-[github.com/jgonzalezd/x-article-2-obsidian-md](https://github.com/jgonzalezd/x-article-2-obsidian-md) · Open source · Chrome and Brave extension
+[github.com/jgonzalezd/x-article-2-obsidian-md](https://github.com/jgonzalezd/x-article-2-obsidian-md) · [Write-up](/posts/i-built-an-x-to-obsidian-button/) · Open source · Chrome and Brave extension
 
 ![The X to Obsidian extension popup](/assets/img/2026-03-31-x-to-obsidian/extension-popup.png){: w="2072" h="1304" .shadow }
 
-A browser extension that turns an X.com article into Markdown ready for Obsidian: YAML front matter (title, author, date, source, tags), the article body, and its images, packaged in a zip to drop into a vault. I built it because I save long posts into my notes, and clean files are what make them searchable and usable by AI tools later. The [write-up](/posts/i-built-an-x-to-obsidian-button/) covers how it works.
+A browser extension that turns an X.com article, a single post or a thread into Markdown ready for Obsidian: YAML front matter (title, author, date, source, tags, and the likes, reposts, bookmarks and views), the body, and its images and videos, packaged in a zip to drop into a vault. I built it because I save long posts into my notes, and clean files are what make them searchable and usable by AI tools later. The [write-up](/posts/i-built-an-x-to-obsidian-button/) covers how it works.
+
+- Images and videos land where they appeared in the original. X plays an article's videos from a `blob:` URL, so the extension looks up each MP4 by its media id in the copy of the page X serves to logged-out visitors and saves it at 720p. A video it can't fetch becomes a link back to X.
+- X.com's Content Security Policy blocks the zip library, so the extension injects JSZip before its content script runs.
+
+## YouTube Comments Extractor
+
+Private repository · Chrome extension (Manifest V3) · JavaScript, Playwright
+
+A Chrome extension that saves a YouTube video's comments and replies to a JSON file, with each reply nested under the comment it answers. On a video YouTube lists at 5,066 comments, it captured about 4,280 top-level threads and 680 replies, nested up to 6 levels deep, in about 2 minutes. YouTube leaves deleted and hidden comments out of its responses, which is consistent with the gap.
+
+**How it works**
+
+- It reads YouTube's internal Innertube API instead of the page. A script that loads with the page captures YouTube's own comment responses, and the extension then requests every page of threads and replies itself.
+- The API returns replies as a flat list with a depth number. The extension rebuilds the tree from each reply's depth and the @-mention it starts with.
+- An earlier version captured only 988 threads and 441 replies, the set YouTube shows under Top comments. A second pass sorted by Newest first raised the capture to the numbers above.
+- A Stop button ends the run and saves what it has collected so far.
+
+**Agentic coding**
+
+- I built it with Claude Code. The first version read the comments from the page, and YouTube's lazy-loaded comment list kept breaking it in new ways, so on the second day it moved to the Innertube API. The 5 postmortems from those 2 days, and a retrospective written with the agent, record why the page was the wrong layer.
+- Playwright tests cover the response parser, a smoke test, stale popup state, a live 5-thread scrape and the Stop button.

@@ -119,3 +119,27 @@ items:
     dots: 374
     body: It is a daily app for people who keep planning and never ship, in development with a public waitlist, built as a Rails 8 monolith with Inertia and React 19. Agents can propose architecture decisions, and a pre-commit linter refuses an Accepted record without a named human in its ratified_by field.
     link: { url: "https://outperformeros.com", label: Open outperformeros.com }
+
+  - type: text
+    id: p-x-to-obsidian
+    span: 6
+    name: X to Obsidian
+    headline: One click saves an X article, post or thread as an Obsidian note.
+    body: It is an open-source Chrome and Brave extension. The note gets YAML front matter with the author, date, source and engagement stats, and the zip it downloads holds the images and the article's videos at 720p.
+    links:
+      - { url: "/posts/i-built-an-x-to-obsidian-button/", label: Read the write-up }
+      - { url: "https://github.com/jgonzalezd/x-article-2-obsidian-md", label: Open on GitHub }
+
+  - type: text
+    id: p-youtube-comments
+    span: 6
+    name: YouTube Comments Extractor
+    headline: It saved about 4,960 comments from one video in about 2 minutes.
+    body: It is a Chrome extension that writes a video's comments to a JSON file, with each reply nested under the comment it answers. It reads YouTube's internal Innertube API instead of scraping the page.
+    minis:
+      - { value: "~4,280", label: top-level threads captured }
+      - { value: "~680", label: "replies, up to 6 levels deep" }
+      - { value: "5", label: postmortems in 2 days }
+    status: Measured on a video YouTube lists at 5,066 comments. YouTube leaves deleted and hidden comments out of its responses. Private repository.
+    links:
+      - { url: "/portfolio/#youtube-comments-extractor", label: Read how it works }

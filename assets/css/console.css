@@ -377,6 +377,7 @@ h1{margin:0;font-weight:300;font-size:clamp(36px,9.4cqi,62px);line-height:1.02;l
 .pbtn .ico{display:grid;place-items:center;width:40px;align-self:stretch;margin:-1px 0 -1px -1px;background:var(--pale-ink);color:var(--mint);border-radius:6px 0 0 6px}
 .pbtn .ico svg{width:12px;height:12px}
 .pbtn:hover{background:var(--pale-ink);color:var(--pale)}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px}
 .num{display:flex;flex-direction:column;justify-content:space-between;gap:18px;container-type:inline-size}
 .num .big{margin:0;font:clamp(48px,27cqi,112px)/.88 var(--f-px);text-transform:uppercase;color:var(--pale-ink);font-variation-settings:"BLED" 0,"SCAN" 50;text-shadow:0 0 22px rgba(30,122,80,.3);white-space:nowrap}
 .num .big.long{font-size:clamp(40px,19cqi,92px)}
